@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-palette="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I test a release | Mayank Agrawal</title>
+<meta name="description" content="A case study of the release testing routine behind 40+ on-time sprint releases: early reviews, risk-based planning, regression, triage and sign-off.">
+<link rel="canonical" href="https://mayank-agrawal-sqa.github.io/release-testing.html">
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261216d">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme"),p=localStorage.getItem("palette");if(t==="light"||t==="dark")r.dataset.theme=t;if(p)r.dataset.palette=p;}catch(e){}r.classList.add("js");})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 136 100"><path class="lg-br" pathLength="1" d="M10 28V14H32" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M126 28V14H104" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M10 72V86H32" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M126 72V86H104" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M18 30V22H28" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M118 30V22H108" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M18 70V78H28" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M118 70V78H108" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M36 14V25" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M100 86V75" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M6 41v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M6 55v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M130 41v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M130 55v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><circle class="lg-d" cx="36" cy="27.5" r="2.6" fill="var(--lg-l)"/><circle class="lg-d" cx="100" cy="72.5" r="2.6" fill="var(--lg-a)"/><circle class="lg-d" cx="6" cy="50" r="3.2" fill="var(--lg-a)"/><circle class="lg-d" cx="130" cy="50" r="3.2" fill="var(--lg-a)"/><circle class="lg-d" cx="122" cy="30" r="3.2" fill="var(--lg-a)"/><circle class="lg-d" cx="112" cy="34" r="1.5" fill="var(--lg-l)"/><circle class="lg-d" cx="118" cy="34" r="1.5" fill="var(--lg-l)"/><circle class="lg-d" cx="112" cy="40" r="1.5" fill="var(--lg-a)"/><circle class="lg-d" cx="118" cy="40" r="1.5" fill="var(--lg-l)"/><path class="lg-m" d="M22 70V30h10l14 24 14-24h10v40H60V47L50 66h-8L32 47v23z" fill="var(--lg-m)"/><path class="lg-a" d="M74 70L90 30h8l16 40h-10l-3-8H87l-3 8zM89.500 54h9L94 42z" fill="var(--lg-a)" fill-rule="evenodd"/></symbol></svg>
+<a class="skip" href="#story">Skip to content</a>
+<header class="nav">
+  <a class="mark" href="index.html" aria-label="Mayank Agrawal, home"><svg viewBox="0 0 136 100" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav class="links" aria-label="Primary">
+    <a class="keep" href="index.html">Back to portfolio</a>
+  </nav>
+  <div class="tools">
+    <button class="btn-ghost sq" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><span class="theme-glyph" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="story">
+  <section class="cs-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Case study</p>
+      <h1>How I test a release, from first ticket to production</h1>
+      <p class="hero-sub">For a US education client, I owned testing for 40+ sprint releases and 10+ urgent fixes on a two-week cycle. Every release went through the same routine. This is that routine, and why each step is there.</p>
+      <div class="cs-meta"><span>Two-week release cycle</span><span>Dev, Staging and Production</span><span>Team grew from 8 to 50+</span></div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap narrow prose">
+      <h2>The setting</h2>
+      <p>The client is a US education company whose platform is used every day. Every two weeks, new features moved from Dev to Staging and then to Production. I was the main QA contact for the client: I ran daily standups, planned sprints with the team, gave sprint demos and led bug triage with the client's own team.</p>
+
+      <h2>The routine, step by step</h2>
+      <ol class="flow">
+        <li><b>Read early</b><span>I join requirement reviews and sprint planning, and question unclear acceptance criteria before any code is written. A gap found here costs a conversation, not a fix.</span></li>
+        <li><b>Plan by risk</b><span>I rank each change by how much harm a bug would do and how much code it touches. The riskiest changes get tested first and deepest.</span></li>
+        <li><b>Write test cases</b><span>Clear steps and expected results for each feature, covering normal use, wrong inputs, limits and different user roles.</span></li>
+        <li><b>Test on Dev</b><span>Each feature is tested as soon as it lands, with exploratory sessions to find what the written cases miss.</span></li>
+        <li class="gate"><b>Regression on Staging</b><span>The automated regression suite runs first. I then test by hand what automation cannot judge: new flows, layout and anything that changed this sprint.</span></li>
+        <li class="gate"><b>Triage with the client</b><span>Every bug gets an agreed severity and priority, so the team fixes what matters to users first.</span></li>
+        <li class="gate"><b>Sign-off</b><span>A clear release recommendation, with any known issues listed openly rather than hidden.</span></li>
+        <li><b>Check Production</b><span>Right after release, a short smoke test of the critical paths confirms that the release really works.</span></li>
+        <li><b>Urgent fixes</b><span>A hotfix gets a focused retest of the fix, plus a smoke test of everything around it.</span></li>
+      </ol>
+      <p>The three steps with a coral edge are the release gates. Nothing moves to Production until all three are done.</p>
+
+      <h2>Decisions I would defend</h2>
+      <dl class="decisions">
+        <dt>Test the riskiest change first</dt>
+        <dd>Time always runs short near a release. Testing in order of risk means that whatever is left untested is the least likely to hurt users.</dd>
+        <dt>Automation for repetition, people for judgment</dt>
+        <dd>The automated suite checks that old features still work. My time goes to new features and to the things only a person notices, such as a confusing screen.</dd>
+        <dt>Every bug must be repeatable by someone else</dt>
+        <dd>Each report has exact steps, expected and actual results, and evidence. A developer should never need to ask me what I meant.</dd>
+        <dt>Known issues are listed, not hidden</dt>
+        <dd>The client decides with the full picture. A release with one known, explained issue is better than a surprise.</dd>
+      </dl>
+
+      <h2>Why hands-on testing still matters</h2>
+      <p>In an earlier project, structured exploratory testing found a user flow that confused customers, even though every scripted check passed. After the fix, the client reported a 15% rise in user satisfaction. No automated check would have flagged it.</p>
+
+      <h2>Results</h2>
+      <div class="cs-stats">
+        <div><b>40+</b><span>sprint releases delivered on schedule</span></div>
+        <div><b>10+</b><span>urgent fixes released safely</span></div>
+        <div><b>25%</b><span>fewer bugs reaching customers once testing started earlier</span></div>
+        <div><b>40%</b><span>less time on final release checks, with automated regression</span></div>
+      </div>
+      <p class="fine">Figures from my resume. The 25% figure comes from an earlier project, where I introduced early requirement reviews. The client's name is left out.</p>
+
+      <p class="cs-end"><a class="btn" href="index.html#work">Back to portfolio</a></p>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){var b=document.getElementById("themeBtn");b.addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n);}catch(e){}});})();
+</script>
+<script data-goatcounter="https://mayank-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

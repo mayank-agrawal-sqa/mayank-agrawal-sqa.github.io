@@ -9,6 +9,14 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var on = function (el, ev, fn, o) { if (el) el.addEventListener(ev, fn, o); };
+  /* a Pause/Play button for anything that moves on its own */
+  var pauser = function (btn, what, set) {
+    on(btn, "click", function () {
+      var p = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(p)); btn.textContent = p ? "Play" : "Pause";
+      btn.setAttribute("aria-label", (p ? "Play " : "Pause ") + what); set(p);
+    });
+  };
 
   /* ---------- theme and palette ---------- */
   var grid = null;
@@ -153,7 +161,7 @@
 
   /* ---------- reveal on scroll ---------- */
   (function () {
-    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .cred-main, .cred-hero, .ct, .award, .h2, .lede");
+    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .cred-main, .cred-hero, .ct, .award-band, .h2, .lede");
     els.forEach(function (e) { e.classList.add("reveal"); });
     if (!("IntersectionObserver" in window) || reduce) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (en) {
@@ -176,6 +184,7 @@
     var track = $("#track"); if (!track) return;
     var belt = $(".belt", track), clone = belt.cloneNode(true);
     clone.setAttribute("aria-hidden", "true"); track.appendChild(clone);
+    var tick = track.parentNode; pauser($("#tickPause"), "the tools strip", function (p) { tick.classList.toggle("paused", p); });
   })();
 
   /* ---------- statement: words light up as you scroll ---------- */
@@ -264,7 +273,7 @@
       if (!reduce) { [$("#capT"), $("#capD"), $("#capP")].forEach(function (el) { el.classList.remove("cap-anim"); void el.offsetWidth; el.classList.add("cap-anim"); }); }
       if (byUser) { userHold = true; clearTimeout(idleTimer); idleTimer = setTimeout(function () { userHold = false; }, 9000); }
     }
-    function loop() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (inView && !userHold) go(cur + 1); }, 3600); }
+    function loop() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (inView && !userHold && !paused) go(cur + 1); }, 3600); }
     var show = $("#show");
     new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.25 }).observe(show);
     on(show, "pointerenter", function () { userHold = true; });
@@ -273,6 +282,7 @@
     on($("#next"), "click", function () { go(cur + 1, true); });
     var sx = 0; on($(".phone"), "pointerdown", function (e) { sx = e.clientX; });
     on($(".phone"), "pointerup", function (e) { var d = e.clientX - sx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1), true); });
+    var paused = false; pauser($("#showPause"), "the slideshow", function (p) { paused = p; });
     go(0); loop();
   })();
 
@@ -303,7 +313,7 @@
       ["aajtak-set", "Aaj Tak Sahitya festival", "Mayank seated at a desk on the Aaj Tak Sahitya festival set"]
     ];
     var A = $("#micA"), B = $("#micB"), cap = $("#micCap"), box = $("#mic"); if (!A) return;
-    var cur = 0, front = A, back = B, timer = 0, hold = false, seen = false, busy = false, queued = null, FADE = 700;
+    var mPaused = false, cur = 0, front = A, back = B, timer = 0, hold = false, seen = false, busy = false, queued = null, FADE = 700;
     var cache = {};
     function load(i) {   // preload and decode so a photo is ready before it fades in
       var k = P[i][0];
@@ -333,7 +343,7 @@
     }
     function go(i) { if (busy) { queued = i; return; } swap(i); }
     function step(d) { go(cur + d); restart(); }
-    function restart() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (seen && !hold && !busy) go(cur + 1); }, 4200); }
+    function restart() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (seen && !hold && !busy && !mPaused) go(cur + 1); }, 4200); }
     A.src = "assets/stage/" + P[0][0] + ".webp"; A.alt = P[0][2]; cap.textContent = P[0][1]; load(0); load(1);
     new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.3 }).observe(box);
     on(box, "pointerenter", function () { hold = true; }); on(box, "pointerleave", function () { hold = false; });
@@ -346,6 +356,7 @@
       big.src = "assets/stage/" + p[0] + "-full.webp";
       if (dlg.showModal) dlg.showModal();
     });
+    pauser($("#micPause"), "the photos", function (p) { mPaused = p; });
     restart();
   })();
 
@@ -371,17 +382,28 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   })();
 
-  /* ---------- contact form (opens the visitor's mail app) ---------- */
-  on($("#report"), "submit", function (e) {
-    e.preventDefault();
-    var t = $("#f-title"), b = $("#f-body"), sev = $("#f-sev"), bad = false;
-    [[t, "#e-title"], [b, "#e-body"]].forEach(function (p) {
-      var miss = !p[0].value.trim(); $(p[1]).hidden = !miss; p[0].setAttribute("aria-invalid", String(miss)); if (miss) bad = true;
+  /* ---------- contact form: sends through a form service, no email app needed ---------- */
+  (function () {
+    var form = $("#report"); if (!form) return;
+    var ok = $("#ok"), btn = $("#sendBtn"), MAIL = "mack22081@gmail.com";
+    function say(html, fail) { ok.innerHTML = html; ok.classList.toggle("fail", !!fail); ok.hidden = false; }
+    on(form, "submit", function (e) {
+      e.preventDefault();
+      var t = $("#f-title"), m = $("#f-email"), b = $("#f-body"), bad = null;
+      [[t, "#e-title", !t.value.trim()], [m, "#e-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())], [b, "#e-body", !b.value.trim()]].forEach(function (p) {
+        $(p[1]).hidden = !p[2]; p[0].setAttribute("aria-invalid", String(p[2])); if (p[2] && !bad) bad = p[0];
+      });
+      if (bad) { bad.focus(); return; }
+      var data = new FormData(form); data.append("_replyto", m.value.trim());
+      var ctl = window.AbortController ? new AbortController() : null, tid = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+      btn.disabled = true; btn.textContent = "Sending..."; ok.hidden = true;
+      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: data, headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status); }); })
+        .then(function () { form.reset(); say("Thank you. Your message has been sent, and I will reply to the email address you gave."); })
+        .catch(function () { say('Sorry, the message could not be sent just now. Please email me at <a href="mailto:' + MAIL + '">' + MAIL + "</a>.", true); })
+        .then(function () { clearTimeout(tid); btn.disabled = false; btn.textContent = "Send message"; });
     });
-    if (bad) { (t.value.trim() ? b : t).focus(); return; }
-    location.href = "mailto:mack22081@gmail.com?subject=" + encodeURIComponent(sev.value + " - " + t.value.trim()) + "&body=" + encodeURIComponent(b.value.trim() + "\n\n" + t.value.trim());
-    $("#ok").hidden = false;
-  });
+  })();
 
   /* ---------- page check: real tests that run on this page ---------- */
   (function () {

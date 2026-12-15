@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-palette="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual testing: an online store | Mayank Agrawal</title>
+<meta name="description" content="A manual test pass on a public practice store: a risk-based test plan, test cases on three accounts, and bug reports with screenshots.">
+<link rel="canonical" href="https://mayank-agrawal-sqa.github.io/manual-testing.html">
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261216d">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme"),p=localStorage.getItem("palette");if(t==="light"||t==="dark")r.dataset.theme=t;if(p)r.dataset.palette=p;}catch(e){}r.classList.add("js");})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 136 100"><path class="lg-br" pathLength="1" d="M10 28V14H32" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M126 28V14H104" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M10 72V86H32" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M126 72V86H104" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M18 30V22H28" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M118 30V22H108" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M18 70V78H28" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M118 70V78H108" fill="none" stroke="var(--lg-l)" stroke-width="2.600" stroke-linecap="square"/><path class="lg-br" pathLength="1" d="M36 14V25" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M100 86V75" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M6 41v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M6 55v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M130 41v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><path class="lg-br" pathLength="1" d="M130 55v4" fill="none" stroke="var(--lg-l)" stroke-width="2.200" stroke-linecap="round"/><circle class="lg-d" cx="36" cy="27.5" r="2.6" fill="var(--lg-l)"/><circle class="lg-d" cx="100" cy="72.5" r="2.6" fill="var(--lg-a)"/><circle class="lg-d" cx="6" cy="50" r="3.2" fill="var(--lg-a)"/><circle class="lg-d" cx="130" cy="50" r="3.2" fill="var(--lg-a)"/><circle class="lg-d" cx="122" cy="30" r="3.2" fill="var(--lg-a)"/><circle class="lg-d" cx="112" cy="34" r="1.5" fill="var(--lg-l)"/><circle class="lg-d" cx="118" cy="34" r="1.5" fill="var(--lg-l)"/><circle class="lg-d" cx="112" cy="40" r="1.5" fill="var(--lg-a)"/><circle class="lg-d" cx="118" cy="40" r="1.5" fill="var(--lg-l)"/><path class="lg-m" d="M22 70V30h10l14 24 14-24h10v40H60V47L50 66h-8L32 47v23z" fill="var(--lg-m)"/><path class="lg-a" d="M74 70L90 30h8l16 40h-10l-3-8H87l-3 8zM89.500 54h9L94 42z" fill="var(--lg-a)" fill-rule="evenodd"/></symbol></svg>
+<a class="skip" href="#story">Skip to content</a>
+<header class="nav">
+  <a class="mark" href="index.html" aria-label="Mayank Agrawal, home"><svg viewBox="0 0 136 100" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav class="links" aria-label="Primary">
+    <a class="keep" href="index.html">Back to portfolio</a>
+  </nav>
+  <div class="tools">
+    <button class="btn-ghost sq" id="themeBtn" type="button" aria-label="Switch between light and dark theme"><span class="theme-glyph" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<main id="story">
+  <section class="cs-hero">
+    <div class="wrap narrow">
+      <p class="eyebrow">Manual testing sample</p>
+      <h1>Testing an online store by hand</h1>
+      <p class="hero-sub">Sauce Demo is a public practice store that testers use to show their work. Two of its test accounts have bugs built in on purpose. I tested it the way I test a real release: a plan first, then test cases, then clear bug reports with evidence.</p>
+      <div class="cs-meta"><span>Chrome on Windows, 1280 px wide</span><span>3 test accounts</span><span>11 test cases</span><span>9 bugs reported</span></div>
+    </div>
+  </section>
+
+  <section class="cs">
+    <div class="wrap narrow prose">
+      <h2>The result in one line</h2>
+      <div class="verdict"><b>Release recommendation</b>Not ready to release. Two critical bugs stop some shoppers from paying at all. For the normal shopper, everything works except one gap: an order can be placed with an empty cart.</div>
+      <div class="sum-stats">
+        <div><b>11</b><span>test cases</span></div>
+        <div><b>9</b><span>bugs reported</span></div>
+        <div class="hot"><b>2</b><span>critical: checkout blocked</span></div>
+        <div><b>6</b><span>major, 1 minor</span></div>
+      </div>
+
+      <h2>The test plan</h2>
+      <p>Before touching the store, I wrote down what I would test, what I would leave out, and when I would call the work done.</p>
+      <dl class="plan">
+        <dt>Goal</dt><dd>Can a shopper log in, find a product, put it in the cart and pay?</dd>
+        <dt>In scope</dt><dd>Login, the product list, sorting, product pages, the cart and checkout.</dd>
+        <dt>Out of scope</dt><dd>Real payments, speed under heavy load, and other browsers.</dd>
+        <dt>Accounts</dt><dd><code>standard_user</code> is the normal shopper and the baseline. <code>problem_user</code> and <code>error_user</code> are compared against it.</dd>
+        <dt>Order of work</dt><dd>Checkout first, then the cart, then the product list. The parts that lose money when they break come first.</dd>
+        <dt>Done when</dt><dd>Every case has run on every account, and every failure has a bug report someone else can reproduce.</dd>
+      </dl>
+
+      <h2>Test cases and results</h2>
+      <p>Each case ran on all three accounts, so every failure can be compared with a working baseline.</p>
+      <div class="tc-wrap"><table class="tc">
+        <thead><tr><th>ID</th><th>What I checked</th><th>Expected</th><th class="r">Normal shopper</th><th class="r">problem_user</th><th class="r">error_user</th></tr></thead>
+        <tbody>
+          <tr><td>TC-01</td><td>Log in with valid details</td><td data-label="Expected">The product list opens</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="p">Pass</span></td><td class="r" data-label="error_user"><span class="p">Pass</span></td></tr>
+          <tr><td>TC-02</td><td>Each product shows its own photo</td><td data-label="Expected">Six different photos</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail</span></td><td class="r" data-label="error_user"><span class="p">Pass</span></td></tr>
+          <tr><td>TC-03</td><td>Sort by name, Z to A</td><td data-label="Expected">The list is reversed</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail</span></td><td class="r" data-label="error_user"><span class="f">Fail</span></td></tr>
+          <tr><td>TC-04</td><td>Sort by price, low to high</td><td data-label="Expected">Cheapest product first</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail</span></td><td class="r" data-label="error_user"><span class="f">Fail</span></td></tr>
+          <tr><td>TC-05</td><td>Add all six products to the cart</td><td data-label="Expected">The cart shows 6</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail (3 of 6)</span></td><td class="r" data-label="error_user"><span class="f">Fail (3 of 6)</span></td></tr>
+          <tr><td>TC-06</td><td>Remove products from the product list</td><td data-label="Expected">The cart goes back to 0</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail</span></td><td class="r" data-label="error_user"><span class="f">Fail</span></td></tr>
+          <tr><td>TC-07</td><td>Click a product name</td><td data-label="Expected">That product's page opens</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail</span></td><td class="r" data-label="error_user"><span class="p">Pass</span></td></tr>
+          <tr><td>TC-08</td><td>Type first name, last name and postcode</td><td data-label="Expected">Each field keeps what was typed</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="f">Fail</span></td><td class="r" data-label="error_user"><span class="f">Fail</span></td></tr>
+          <tr><td>TC-09</td><td>Continue with the last name empty</td><td data-label="Expected">A "Last Name is required" error</td><td class="r" data-label="Normal shopper"><span class="n">Not run</span></td><td class="r" data-label="problem_user"><span class="n">Not run</span></td><td class="r" data-label="error_user"><span class="f">Fail</span></td></tr>
+          <tr><td>TC-10</td><td>Finish an order</td><td data-label="Expected">An order confirmation appears</td><td class="r" data-label="Normal shopper"><span class="p">Pass</span></td><td class="r" data-label="problem_user"><span class="n">Blocked</span></td><td class="r" data-label="error_user"><span class="f">Fail</span></td></tr>
+          <tr><td>TC-11</td><td>Check out with an empty cart</td><td data-label="Expected">Checkout is not allowed</td><td class="r" data-label="Normal shopper"><span class="f">Fail</span></td><td class="r" data-label="problem_user"><span class="n">Not run</span></td><td class="r" data-label="error_user"><span class="n">Not run</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine">Also checked: logging in with a locked account and with an empty username both show a clear error message.</p>
+
+      <h2>Bug reports</h2>
+      <p>Each report is written so that a developer who was not there can repeat it in under a minute.</p>
+      <article class="bugrep"><header><span class="bid">BUG-01</span><span class="sev crit">Critical</span><h3>Typing a last name overwrites the first name, so the order cannot be completed</h3></header><dl><dt>Account</dt><dd><code>problem_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>problem_user</code> with the password <code>secret_sauce</code>.</li><li>Add any product to the cart and open the cart.</li><li>Select Checkout.</li><li>Type "Asha" in First Name, "Verma" in Last Name and "122001" in Postal Code.</li><li>Select Continue.</li></ol></dd><dt>Expected</dt><dd>Each field keeps what was typed, and the order overview opens.</dd><dt>Actual</dt><dd>Every letter typed into Last Name replaces the First Name instead. First Name ends up as "a", Last Name stays empty, and the page shows "Error: Last Name is required". The shopper cannot get past this step.</dd></dl><figure><a href="assets/manual/problem-checkout.webp" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/manual/problem-checkout.webp" width="1100" height="739" alt="After typing all three fields: First Name shows only "a" and Last Name is empty." loading="lazy"></a><figcaption>After typing all three fields: First Name shows only "a" and Last Name is empty.</figcaption></figure></article>
+      <article class="bugrep"><header><span class="bid">BUG-02</span><span class="sev crit">Critical</span><h3>The Finish button does not place the order</h3></header><dl><dt>Account</dt><dd><code>error_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>error_user</code> with the password <code>secret_sauce</code>.</li><li>Add any product, open the cart and select Checkout.</li><li>Fill in the form and select Continue.</li><li>On the overview page, select Finish.</li></ol></dd><dt>Expected</dt><dd>The "Thank you for your order!" page opens.</dd><dt>Actual</dt><dd>The page stays on the overview. No confirmation appears and the order is not placed.</dd></dl><figure><a href="assets/manual/error-finish.webp" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/manual/error-finish.webp" width="1100" height="739" alt="The overview page after selecting Finish: still waiting, no confirmation." loading="lazy"></a><figcaption>The overview page after selecting Finish: still waiting, no confirmation.</figcaption></figure></article>
+      <article class="bugrep"><header><span class="bid">BUG-03</span><span class="sev major">Major</span><h3>Three of the six products cannot be added to the cart</h3></header><dl><dt>Account</dt><dd><code>problem_user</code> and <code>error_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>problem_user</code> with the password <code>secret_sauce</code>.</li><li>Select Add to cart on all six products.</li></ol></dd><dt>Expected</dt><dd>All six buttons change to Remove and the cart shows 6.</dd><dt>Actual</dt><dd>Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket and Test.allTheThings() T-Shirt (Red) stay on "Add to cart". The cart shows 3.</dd></dl></article>
+      <article class="bugrep"><header><span class="bid">BUG-04</span><span class="sev major">Major</span><h3>The Remove button on the product list does nothing</h3></header><dl><dt>Account</dt><dd><code>problem_user</code> and <code>error_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>problem_user</code> with the password <code>secret_sauce</code>.</li><li>Add Sauce Labs Backpack to the cart.</li><li>Select Remove on the same product.</li></ol></dd><dt>Expected</dt><dd>The button changes back to "Add to cart" and the cart count drops.</dd><dt>Actual</dt><dd>The button still says Remove and the cart count does not change.</dd></dl></article>
+      <article class="bugrep"><header><span class="bid">BUG-05</span><span class="sev major">Major</span><h3>Sorting does not change the order of products</h3></header><dl><dt>Account</dt><dd><code>problem_user</code> and <code>error_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>problem_user</code> with the password <code>secret_sauce</code>.</li><li>In the sort menu, choose "Name (Z to A)", then "Price (low to high)".</li></ol></dd><dt>Expected</dt><dd>The list is reordered each time.</dd><dt>Actual</dt><dd>The list stays in its original order. The first product is still Sauce Labs Backpack at $29.99, ahead of cheaper items.</dd></dl></article>
+      <article class="bugrep"><header><span class="bid">BUG-06</span><span class="sev major">Major</span><h3>A product name opens a different product's page</h3></header><dl><dt>Account</dt><dd><code>problem_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>problem_user</code> with the password <code>secret_sauce</code>.</li><li>Select the name "Sauce Labs Backpack".</li></ol></dd><dt>Expected</dt><dd>The Sauce Labs Backpack page opens.</dd><dt>Actual</dt><dd>The Sauce Labs Fleece Jacket page opens instead.</dd></dl><figure><a href="assets/manual/problem-detail.webp" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/manual/problem-detail.webp" width="1100" height="739" alt="Selecting the Backpack opened the Fleece Jacket page." loading="lazy"></a><figcaption>Selecting the Backpack opened the Fleece Jacket page.</figcaption></figure></article>
+      <article class="bugrep"><header><span class="bid">BUG-07</span><span class="sev major">Major</span><h3>Every product shows the same photo of a dog</h3></header><dl><dt>Account</dt><dd><code>problem_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>problem_user</code> with the password <code>secret_sauce</code>.</li><li>Look at the product list.</li></ol></dd><dt>Expected</dt><dd>Each product shows its own photo, as it does for the normal shopper.</dd><dt>Actual</dt><dd>All six products show the same photo of a dog, so shoppers cannot see what they are buying.</dd></dl><figure><a href="assets/manual/problem-inventory.webp" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/manual/problem-inventory.webp" width="1100" height="739" alt="The product list for problem_user: one photo repeated on every product." loading="lazy"></a><figcaption>The product list for problem_user: one photo repeated on every product.</figcaption></figure></article>
+      <article class="bugrep"><header><span class="bid">BUG-08</span><span class="sev major">Major</span><h3>Checkout continues without a last name</h3></header><dl><dt>Account</dt><dd><code>error_user</code></dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>error_user</code> with the password <code>secret_sauce</code>.</li><li>Add a product, open the cart and select Checkout.</li><li>Type a first name, a last name and a postcode, then select Continue.</li></ol></dd><dt>Expected</dt><dd>The last name is kept, or the page asks for it before moving on.</dd><dt>Actual</dt><dd>The Last Name field stays empty, yet the page moves on to the overview without any error.</dd></dl></article>
+      <article class="bugrep"><header><span class="bid">BUG-09</span><span class="sev minor">Minor</span><h3>An order can be placed with an empty cart</h3></header><dl><dt>Account</dt><dd><code>standard_user</code> (the normal shopper)</dd><dt>Steps</dt><dd><ol><li>Log in at saucedemo.com as <code>standard_user</code> with the password <code>secret_sauce</code>.</li><li>Open the cart without adding anything.</li><li>Select Checkout, fill in the form, select Continue, then Finish.</li></ol></dd><dt>Expected</dt><dd>Checkout is not offered, or a message says the cart is empty.</dd><dt>Actual</dt><dd>The store shows "Thank you for your order!" for an order with nothing in it.</dd></dl><figure><a href="assets/manual/empty-complete.webp" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/manual/empty-complete.webp" width="1100" height="739" alt="An order confirmation for an empty cart." loading="lazy"></a><figcaption>An order confirmation for an empty cart.</figcaption></figure></article>
+
+      <h2>Why a person still matters here</h2>
+      <p>An automated check that only asks "did the page load?" passes on almost every one of these bugs. A person notices at once that every product shows the same dog, that the Backpack link opens a jacket, or that the name field is eating letters. That is the kind of testing I do by hand before any automated suite is trusted.</p>
+
+      <p class="fine">Tested on 16 December 2026. Sauce Demo is a public practice site by Sauce Labs, and the bugs on its <code>problem_user</code> and <code>error_user</code> accounts are there on purpose for practice. Screenshots are from my own session.</p>
+      <p class="cs-end"><a class="btn" href="index.html#work">Back to portfolio</a></p>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){var b=document.getElementById("themeBtn");b.addEventListener("click",function(){var r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n);}catch(e){}});})();
+</script>
+<script data-goatcounter="https://mayank-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
