@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261216">
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme"),p=localStorage.getItem("palette");if(t==="light"||t==="dark")r.dataset.theme=t;if(p)r.dataset.palette=p;}catch(e){}r.classList.add("js");})();</script>
 </head>
 <body>
@@ -48,7 +48,7 @@
       <p>The first three steps were repetitive and varied from person to person. They also produced a lot of documents.</p>
 
       <h2>What I built</h2>
-      <p>An agent that takes a ticket number and carries the work as far as executed tests. People stay in charge of every judgment call. It runs inside Claude Code and is made of a few simple parts.</p>
+      <p>It is an agent that takes a ticket number and carries the work all the way to executed tests. People stay in charge of every judgment call. It runs inside Claude Code and is made of a few simple parts.</p>
       <ul class="parts">
         <li><strong>Commands</strong> for the main jobs: write tests from a ticket, upload them to the test tool, run them in a browser.</li>
         <li><strong>Helper agents</strong> for the autonomous work: gathering requirements, planning, investigating production bugs, organising evidence.</li>
@@ -85,7 +85,7 @@
         <dt>Plain language</dt>
         <dd>Summaries are written from a tester's point of view, so non-engineers can approve them.</dd>
         <dt>A person can steer a run</dt>
-        <dd>While it tests in the browser you can type "skip this test" or "click Next, not Sign In". It stops, follows, and your instruction wins.</dd>
+        <dd>While it tests in the browser you can type "skip this test" or "click Next, not Sign In". It stops and does what you say. Your instruction always wins.</dd>
       </dl>
 
       <h2>What went wrong first</h2>

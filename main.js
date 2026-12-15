@@ -234,13 +234,13 @@
   /* ---------- Switch screens: phone + browser slideshow ---------- */
   (function () {
     var S = [
-      ["dashboard", "Your day at a glance", "New matches, applications in progress and your best opportunities.", ["Jobs found, new today, pursuing and top score", "The strongest matches come first"]],
+      ["dashboard", "Your day at a glance", "New matches, applications in progress and your best opportunities.", ["Counts of jobs found, new today and being pursued, plus the top score", "The strongest matches come first"]],
       ["jobs", "Every job found", "Postings from email alerts, company pages and job boards in one list.", ["Filter by new, pursuing, skipped or watching", "Search by role or company"]],
       ["triage", "Pursue or skip", "Review new jobs one by one. Every card shows why it matches.", ["One tap to pursue or skip, with undo", "Separate tabs for new, watched and reviewed"]],
       ["detail", "Why it matches", "The role, the requirements and an honest match score.", ["The reasons behind every score", "Tabs for company, contacts, documents and chat"]],
       ["tracker", "Track every application", "From applied to interview to offer, nothing gets lost.", ["Every stage in one place", "A follow-up date on each card"]],
       ["followups", "Follow-ups", "Reminders and drafted messages so no reply is forgotten.", ["Due today, upcoming and done", "A draft message in one tap"]],
-      ["interviews", "Interview prep", "Practice questions and a prep checklist for each interview.", ["Upcoming and past interviews", "Mock interview and tips"]],
+      ["interviews", "Interview prep", "Practice questions and a prep checklist for each interview.", ["Upcoming and past interviews", "Mock interviews and tips"]],
       ["analytics", "What is working", "Trends in your search, where jobs come from and how matches score.", ["Search activity over time", "Which sources bring the best jobs"]],
       ["contacts", "People who can help", "Recruiters and hiring managers at the companies you want.", ["Contacts grouped by company", "Who you last spoke to and when"]],
       ["assistant", "Ask the assistant", "Ask anything about your search in plain language.", ["Suggested questions to start", "Answers based on your own data"]]
@@ -452,7 +452,7 @@
           fix: "Add a Pause button next to each moving element." });
       var form = $("#report"), formUrl = form ? (form.getAttribute("action") || "") : "";
       add("Contact form sends without needing an email app", /^https?:/.test(formUrl),
-        form ? "Form has no server address, it opens the visitor's email app" : "No form found",
+        form ? "The form has no server address, so it opens the visitor's email app" : "No form found",
         { id: "BUG-002", sev: "Minor", area: "Functional", title: "Contact form depends on an email app being set up",
           steps: ["Open the Contact section and fill in the form.", "Press Send message on a device with no email app set up."],
           expected: "The message is delivered and the visitor sees a confirmation.",

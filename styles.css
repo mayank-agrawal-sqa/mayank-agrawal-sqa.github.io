@@ -202,18 +202,18 @@ h1 em{font-style:italic;color:var(--acc-text);padding-right:.05em}
 .skill-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .sg{padding:clamp(18px,2.6vw,28px);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
 .sg h3{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650;color:var(--mut)}
-.sg.auto{grid-column:1/8;background:var(--brand);border-color:var(--brand)}
-.sg.auto h3{color:var(--on-brand);opacity:.8}
+.sg.types{grid-column:1/8;background:var(--brand);border-color:var(--brand)}
+.sg.types h3{color:var(--on-brand);opacity:.8}
 .sg.ai{grid-column:8/13}
-.sg.types{grid-column:1/5}
-.sg.toolset{grid-column:5/9}
-.sg.method{grid-column:9/13}
+.sg.toolset{grid-column:1/7}
+.sg.method{grid-column:7/13}
+.sg.auto{grid-column:1/13}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);font-weight:550;font-size:.95rem;background:var(--bg);transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
 .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
 .chip.key{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650;font-size:1.05rem;padding:10px 18px}
 .chip.key:hover{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.sg.auto .chip:not(.key){background:transparent;color:var(--on-brand);border-color:color-mix(in srgb,var(--on-brand) 45%,transparent)}
+.sg.types .chip:not(.key){background:transparent;color:var(--on-brand);border-color:color-mix(in srgb,var(--on-brand) 45%,transparent)}
 .logo{width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}
 .js .chips .chip{opacity:0;transform:translateY(10px) scale(.96)}
 
@@ -238,9 +238,13 @@ h1 em{font-style:italic;color:var(--acc-text);padding-right:.05em}
 .badge img{width:100%}
 @keyframes bob2{50%{transform:translateY(-8px) rotate(4deg)}}
 @keyframes bob3{50%{transform:translateY(-8px) rotate(-4deg)}}
-.verify li.main{display:grid;gap:2px;padding:10px 14px;margin-bottom:4px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px}
-.verify li.main span{font-size:.86em;color:var(--mut)}
-.verify li.main .nw{font-size:1em;white-space:nowrap}
+.verify li.main{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);box-shadow:0 14px 30px -22px var(--shadow)}
+.verify li.main img{width:56px;height:56px;flex:none}
+.verify li.main div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.verify li.main .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-text);font-weight:650}
+.verify li.main a{font-size:1.06rem;line-height:1.3}
+.verify li.main .m{font-size:.88rem;color:var(--mut)}
+.verify li.main .nw{white-space:nowrap}
 
 /* contact */
 .contact{padding-bottom:0;background:var(--bg2)}
@@ -417,7 +421,7 @@ dialog p#lbCap{padding-top:10px;font-weight:600}
 
 /* skills: short plain-language line under each title */
 .sg-sub{margin:-8px 0 2px;font-size:.95rem;color:var(--mut)}
-.sg.auto .sg-sub{color:var(--on-brand);opacity:.85}
+.sg.types .sg-sub{color:var(--on-brand);opacity:.85}
 .sg .chips{align-content:flex-start}
 
 /* about: professional only, one column of text and two facts */
