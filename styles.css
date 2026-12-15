@@ -219,32 +219,34 @@ h1 em{font-style:italic;color:var(--acc-text);padding-right:.05em}
 
 /* certificates */
 .creds-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
-.verify{display:grid;gap:6px;margin-bottom:18px}
-.verify a{font-weight:600;text-underline-offset:3px;text-decoration-color:var(--line);transition:color .2s,text-decoration-color .2s}
-.verify a:hover{color:var(--acc-text);text-decoration-color:var(--acc-text)}
-.award{max-width:46ch;padding-top:14px;border-top:1px solid var(--line)}
+.creds-copy .lede{margin-bottom:26px}
+.cred-main{padding:22px 0 24px;border-top:1px solid var(--line);margin-bottom:4px}
+.cred-main .eyebrow{margin-bottom:8px}
+.cred-title{font-size:clamp(1.3rem,2.1vw,1.65rem);line-height:1.25;letter-spacing:-.01em;font-weight:700;margin-bottom:8px}
+.cred-meta{color:var(--mut);margin-bottom:20px}
+.nw{white-space:nowrap}
+.cred-verify{height:46px;padding:0 22px}
+.award{max-width:46ch;padding-top:16px;border-top:1px solid var(--line)}
 .award strong{color:var(--acc-text)}
-.deck{position:relative;aspect-ratio:4/3.2;width:100%}
-.card{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:744/566;padding:0;border:0;background:none;transform-origin:50% 100%;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:filter .3s}
-.card img{width:100%;height:100%;object-fit:cover;box-shadow:0 30px 60px -24px var(--shadow)}
-.card:hover{filter:brightness(1.05);z-index:6}
-.c1{--r:-6deg;--x:-58%;--y:-56%;z-index:1}
-.c2{--r:0deg;--x:-50%;--y:-60%;z-index:2}
-.c3{--r:6deg;--x:-42%;--y:-56%;z-index:1}
-.c0{--r:0deg;--x:-50%;--y:-30%;z-index:4;width:66%}
-.badge{position:absolute;bottom:-4%;width:24%;z-index:5;animation:bob2 6s ease-in-out infinite}
-.b-cc{right:0}
-.b-cca{left:0;animation-name:bob3}
-.badge img{width:100%}
-@keyframes bob2{50%{transform:translateY(-8px) rotate(4deg)}}
-@keyframes bob3{50%{transform:translateY(-8px) rotate(-4deg)}}
-.verify li.main{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);box-shadow:0 14px 30px -22px var(--shadow)}
-.verify li.main img{width:56px;height:56px;flex:none}
-.verify li.main div{display:flex;flex-direction:column;gap:3px;min-width:0}
-.verify li.main .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-text);font-weight:650}
-.verify li.main a{font-size:1.06rem;line-height:1.3}
-.verify li.main .m{font-size:.88rem;color:var(--mut)}
-.verify li.main .nw{white-space:nowrap}
+.cred-hero{margin:0;justify-self:center;width:100%;max-width:620px}
+.cred-hero-btn{display:block;width:100%;padding:10px;border:1px solid var(--ink);background:var(--card);box-shadow:14px 14px 0 var(--brand);cursor:zoom-in;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.cred-hero-btn:hover{transform:translate(-3px,-3px);box-shadow:17px 17px 0 var(--brand)}
+.cred-hero-btn img{display:block;width:100%;height:auto}
+.cred-hero figcaption{margin-top:22px;font-size:.88rem;color:var(--mut);text-align:center}
+.cert-row{grid-column:1/-1}
+.cert-row-k{margin-bottom:14px}
+.cert-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ct{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.ct:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px var(--shadow)}
+.ct-img{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;cursor:zoom-in}
+.ct-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ct-img:hover img{transform:scale(1.04)}
+.ct-img.is-badge img{object-fit:contain;padding:12%}
+.ct-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.ct-k{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.ct h3{font-size:1rem;line-height:1.3;font-weight:650}
+.ct a{margin-top:auto;padding-top:6px;color:var(--acc-text);font-weight:650;font-size:.9rem;text-underline-offset:3px}
+@media (max-width:860px){.cert-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cred-hero-btn{box-shadow:9px 9px 0 var(--brand)}}
 
 /* contact */
 .contact{padding-bottom:0;background:var(--bg2)}

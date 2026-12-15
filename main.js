@@ -153,7 +153,7 @@
 
   /* ---------- reveal on scroll ---------- */
   (function () {
-    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .verify, .award, .h2, .lede");
+    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .cred-main, .cred-hero, .ct, .award, .h2, .lede");
     els.forEach(function (e) { e.classList.add("reveal"); });
     if (!("IntersectionObserver" in window) || reduce) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (en) {
@@ -276,20 +276,11 @@
     go(0); loop();
   })();
 
-  /* ---------- certificates: fan opens as you arrive, click to enlarge ---------- */
+  /* ---------- certificates: click to enlarge ---------- */
   (function () {
-    var deck = $("#deck"), cards = $$(".card", deck);
-    if (hasG && !reduce) {
-      var mm = gsap.matchMedia();
-      mm.add("(min-width: 861px)", function () {
-        gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "top 30%", scrub: 0.6 } })
-          .to(cards[0], { "--x": "-72%", "--y": "-58%", "--r": "-10deg" }, 0)
-          .to(cards[1], { "--y": "-64%" }, 0)
-          .to(cards[2], { "--x": "-28%", "--y": "-58%", "--r": "10deg" }, 0);
-      });
-    }
+    var sec = $("#credentials"); if (!sec) return;
     var dlg = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap");
-    cards.forEach(function (c) {
+    $$("[data-full]", sec).forEach(function (c) {
       on(c, "click", function () {
         img.src = c.dataset.full; img.alt = c.querySelector("img").alt; cap.textContent = c.dataset.title;
         if (dlg.showModal) dlg.showModal(); else window.open(c.dataset.full, "_blank");

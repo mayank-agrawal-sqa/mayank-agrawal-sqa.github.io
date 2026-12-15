@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/icon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261216">
+<link rel="stylesheet" href="styles.css?v=20261216b">
 <script>
   (function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}r.classList.add("js");})();
 </script>
@@ -291,23 +291,27 @@
     <div class="wrap creds-grid">
       <div class="creds-copy">
         <h2 class="h2">Certificates and awards</h2>
-        <p class="lede">My main credential is Anthropic's Claude Certified Associate. I have also completed Anthropic courses on Claude and on working with AI, earned a Claude Partner badge, and won a hackathon award for a demo that stood out among 25+ teams.</p>
-        <ul class="verify">
-          <li class="main"><img src="assets/badge-claude-certified-associate.png" width="180" height="180" alt="" loading="lazy"><div><span class="k">Main certification</span><a href="https://www.credly.com/badges/00053182-c775-47d7-b086-bdbd4b92128e" target="_blank" rel="noopener">Claude Certified Associate: Foundations</a><span class="m">Anthropic &middot; Issued Nov 2026 &middot; <span class="nw">Valid until Nov 2027</span></span></div></li>
-          <li><a href="https://verify.skilljar.com/c/mopyyrstfg6c" target="_blank" rel="noopener">Claude 101</a></li>
-          <li><a href="https://verify.skilljar.com/c/gojopqunwvt9" target="_blank" rel="noopener">AI Fluency: Framework and Foundations</a></li>
-          <li><a href="https://verify.skilljar.com/c/kpxer4i9cnhv" target="_blank" rel="noopener">AI Fluency: AI Capabilities and Limitations</a></li>
-          <li><a href="https://www.credly.com/badges/ff80efe0-f6a8-4da5-9385-9d512e2a3d4c/public_url" target="_blank" rel="noopener">Claude Partner Badge: Claude Code</a></li>
-        </ul>
+        <p class="lede">My main credential is the Claude Certified Associate certification from Anthropic. I have also completed Anthropic's courses on Claude and on working with AI, and earned a Claude Partner badge.</p>
+        <div class="cred-main">
+          <p class="eyebrow">Main certification</p>
+          <h3 class="cred-title">Claude Certified Associate: Foundations</h3>
+          <p class="cred-meta">Anthropic &middot; Issued Nov 2026 &middot; <span class="nw">Valid until Nov 2027</span></p>
+          <a class="btn-line cred-verify" href="https://www.credly.com/badges/00053182-c775-47d7-b086-bdbd4b92128e" target="_blank" rel="noopener">Verify on Credly</a>
+        </div>
         <p class="award"><strong>Best Demo Energy Award</strong> at a global client hackathon, chosen from 25+ teams.</p>
       </div>
-      <div class="deck" id="deck">
-        <button class="card c1" type="button" data-full="assets/cert-claude-101.png" data-title="Claude 101" aria-label="Open certificate: Claude 101"><img src="assets/cert-claude-101.png" width="1343" height="1021" alt="Anthropic certificate of completion: Claude 101" loading="lazy"></button>
-        <button class="card c2" type="button" data-full="assets/cert-ai-fluency-framework.png" data-title="AI Fluency: Framework and Foundations" aria-label="Open certificate: AI Fluency, Framework and Foundations"><img src="assets/cert-ai-fluency-framework.png" width="1343" height="1021" alt="Anthropic certificate of completion: AI Fluency, Framework and Foundations" loading="lazy"></button>
-        <button class="card c3" type="button" data-full="assets/cert-ai-capabilities.png" data-title="AI Fluency: AI Capabilities and Limitations" aria-label="Open certificate: AI Fluency, AI Capabilities and Limitations"><img src="assets/cert-ai-capabilities.png" width="1343" height="1021" alt="Anthropic certificate of completion: AI Fluency, AI Capabilities and Limitations" loading="lazy"></button>
-        <button class="card c0" type="button" data-full="assets/cert-claude-certified-associate.png" data-title="Claude Certified Associate: Foundations" aria-label="Open certificate: Claude Certified Associate, Foundations"><img src="assets/cert-claude-certified-associate.png" width="1343" height="1038" alt="Anthropic certificate: Claude Certified Associate, Foundations, issued to Mayank Agrawal" loading="lazy"></button>
-        <a class="badge b-cca" href="https://www.credly.com/badges/00053182-c775-47d7-b086-bdbd4b92128e" target="_blank" rel="noopener" aria-label="Claude Certified Associate badge, verify on Credly"><img src="assets/badge-claude-certified-associate.png" width="180" height="180" alt="Claude Certified Associate Foundations badge" loading="lazy"></a>
-        <a class="badge b-cc" href="https://www.credly.com/badges/ff80efe0-f6a8-4da5-9385-9d512e2a3d4c/public_url" target="_blank" rel="noopener" aria-label="Claude Partner Badge: Claude Code, verify on Credly"><img src="assets/badge-claude-code.png" width="360" height="360" alt="Claude Partner Badge for Claude Code" loading="lazy"></a>
+      <figure class="cred-hero">
+        <button class="cred-hero-btn" type="button" data-full="assets/cert-claude-certified-associate.png" data-title="Claude Certified Associate: Foundations" aria-label="Open certificate: Claude Certified Associate, Foundations"><img src="assets/cert-claude-certified-associate.png" width="1343" height="1038" alt="Anthropic certificate: Claude Certified Associate, Foundations, issued to Mayank Agrawal" loading="lazy"></button>
+        <figcaption>Tap the certificate to see it larger.</figcaption>
+      </figure>
+      <div class="cert-row">
+        <p class="eyebrow cert-row-k">Courses and badges</p>
+        <div class="cert-tiles">
+          <article class="ct"><button class="ct-img" type="button" data-full="assets/cert-claude-101.png" data-title="Claude 101" aria-label="Open: Claude 101"><img src="assets/cert-claude-101.png" width="1343" height="1021" alt="Anthropic certificate of completion: Claude 101" loading="lazy"></button><div class="ct-body"><span class="ct-k">Course</span><h3>Claude 101</h3><a href="https://verify.skilljar.com/c/mopyyrstfg6c" target="_blank" rel="noopener">Verify certificate</a></div></article>
+          <article class="ct"><button class="ct-img" type="button" data-full="assets/cert-ai-fluency-framework.png" data-title="AI Fluency: Framework and Foundations" aria-label="Open: AI Fluency: Framework and Foundations"><img src="assets/cert-ai-fluency-framework.png" width="1343" height="1021" alt="Anthropic certificate of completion: AI Fluency, Framework and Foundations" loading="lazy"></button><div class="ct-body"><span class="ct-k">Course</span><h3>AI Fluency: Framework and Foundations</h3><a href="https://verify.skilljar.com/c/gojopqunwvt9" target="_blank" rel="noopener">Verify certificate</a></div></article>
+          <article class="ct"><button class="ct-img" type="button" data-full="assets/cert-ai-capabilities.png" data-title="AI Fluency: AI Capabilities and Limitations" aria-label="Open: AI Fluency: AI Capabilities and Limitations"><img src="assets/cert-ai-capabilities.png" width="1343" height="1021" alt="Anthropic certificate of completion: AI Fluency, AI Capabilities and Limitations" loading="lazy"></button><div class="ct-body"><span class="ct-k">Course</span><h3>AI Fluency: AI Capabilities and Limitations</h3><a href="https://verify.skilljar.com/c/kpxer4i9cnhv" target="_blank" rel="noopener">Verify certificate</a></div></article>
+          <article class="ct"><button class="ct-img is-badge" type="button" data-full="assets/badge-claude-code.png" data-title="Claude Partner Badge: Claude Code" aria-label="Open: Claude Partner Badge: Claude Code"><img src="assets/badge-claude-code.png" width="360" height="360" alt="Claude Partner Badge for Claude Code" loading="lazy"></button><div class="ct-body"><span class="ct-k">Badge</span><h3>Claude Partner Badge: Claude Code</h3><a href="https://www.credly.com/badges/ff80efe0-f6a8-4da5-9385-9d512e2a3d4c/public_url" target="_blank" rel="noopener">Verify badge</a></div></article>
+        </div>
       </div>
     </div>
   </section>
@@ -391,7 +395,7 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="main.js?v=20261216"></script>
+<script src="main.js?v=20261216b"></script>
 <script data-goatcounter="https://mayank-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
