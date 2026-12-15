@@ -283,8 +283,8 @@
       var mm = gsap.matchMedia();
       mm.add("(min-width: 861px)", function () {
         gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "top 30%", scrub: 0.6 } })
-          .to(cards[0], { "--x": "-72%", "--y": "-46%", "--r": "-10deg" }, 0)
-          .to(cards[1], { "--y": "-54%", "--r": "0deg" }, 0)
+          .to(cards[0], { "--x": "-72%", "--y": "-58%", "--r": "-10deg" }, 0)
+          .to(cards[1], { "--y": "-64%" }, 0)
           .to(cards[2], { "--x": "-28%", "--y": "-58%", "--r": "10deg" }, 0);
       });
     }
