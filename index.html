@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/icon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261216d">
+<link rel="stylesheet" href="styles.css?v=20261216e">
 <script>
   (function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}r.classList.add("js");})();
 </script>
@@ -374,10 +374,10 @@
           <li><a href="https://github.com/mayank-agrawal-sqa" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </div>
-      <form class="report" id="report" action="https://formsubmit.co/6c1b49979cfda2f1fb4d3f2345a732df" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="New message from your portfolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <form class="report" id="report" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="01d58264-9c60-4551-ad2d-98cdeb4d2a92">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="Portfolio contact form">
         <label for="f-title">Your name</label>
         <input id="f-title" name="name" type="text" autocomplete="name" required>
         <p class="err" id="e-title" role="alert" hidden>Please add your name.</p>
@@ -417,7 +417,7 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="main.js?v=20261216d"></script>
+<script src="main.js?v=20261216e"></script>
 <script data-goatcounter="https://mayank-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

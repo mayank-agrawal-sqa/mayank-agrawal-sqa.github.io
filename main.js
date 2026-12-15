@@ -382,7 +382,7 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   })();
 
-  /* ---------- contact form: sends through a form service, no email app needed ---------- */
+  /* ---------- contact form: sends through Web3Forms, no email app needed ---------- */
   (function () {
     var form = $("#report"); if (!form) return;
     var ok = $("#ok"), btn = $("#sendBtn"), MAIL = "mack22081@gmail.com";
@@ -394,10 +394,10 @@
         $(p[1]).hidden = !p[2]; p[0].setAttribute("aria-invalid", String(p[2])); if (p[2] && !bad) bad = p[0];
       });
       if (bad) { bad.focus(); return; }
-      var data = new FormData(form); data.append("_replyto", m.value.trim());
+      var data = new FormData(form);
       var ctl = window.AbortController ? new AbortController() : null, tid = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
       btn.disabled = true; btn.textContent = "Sending..."; ok.hidden = true;
-      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: data, headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status); }); })
         .then(function () { form.reset(); say("Thank you. Your message has been sent, and I will reply to the email address you gave."); })
         .catch(function () { say('Sorry, the message could not be sent just now. Please email me at <a href="mailto:' + MAIL + '">' + MAIL + "</a>.", true); })
