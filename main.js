@@ -161,7 +161,7 @@
 
   /* ---------- reveal on scroll ---------- */
   (function () {
-    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .run, .highlight, .h2, .lede");
+    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .cf, .cf-award, .h2, .lede");
     els.forEach(function (e) { e.classList.add("reveal"); });
     if (!("IntersectionObserver" in window) || reduce) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (en) {
@@ -284,49 +284,37 @@
     go(0); loop();
   })();
 
-  /* ---------- certificates: a credential check that runs like a test suite ---------- */
+  /* ---------- certificates: spotlight carousel ---------- */
   (function () {
-    var box = $("#credRun"); if (!box) return;
-    var rows = $$(".rl", box), shot = $("#evShot"), evImg = $("#evImg"), evName = $("#evName");
-    var sum = $("#runSum"), time = $("#runTime"), again = $("#runAgain");
-    var dlg = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap"), timers = [], cur = 0;
-    function show(i) {
-      var r = rows[i]; cur = i;
-      rows.forEach(function (x, k) { x.classList.toggle("sel", k === i); $(".rl-btn", x).setAttribute("aria-pressed", String(k === i)); });
-      if (evImg.getAttribute("src") === r.dataset.img) return;
-      shot.classList.add("swap");
+    var box = $("#cf"); if (!box) return;
+    var cards = $$(".cf-c", box), n = cards.length, cur = 0, info = $(".cf-info", box);
+    var K = $("#cfK"), T = $("#cfT"), M = $("#cfM"), V = $("#cfV"), N = $("#cfN");
+    var dlg = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+    function go(i) {
+      cur = (i + n) % n;
+      cards.forEach(function (c, k) { var off = ((k - cur) % n + n + 2) % n - 2; c.dataset.p = off; c.setAttribute("aria-hidden", off === 0 ? "false" : "true"); c.tabIndex = off === 0 ? 0 : -1; });
+      var c = cards[cur]; info.classList.add("swap");
       setTimeout(function () {
-        evImg.src = r.dataset.img; evImg.alt = r.dataset.alt; evName.textContent = r.dataset.title;
-        shot.classList.toggle("is-badge", r.hasAttribute("data-badge")); shot.classList.remove("swap");
-      }, 180);
+        K.textContent = c.dataset.k; T.textContent = c.dataset.t; M.innerHTML = c.dataset.m;
+        V.href = c.dataset.href; V.textContent = c.dataset.v; N.textContent = cur + 1; info.classList.remove("swap");
+      }, 200);
     }
-    function run() {
-      timers.forEach(clearTimeout); timers = [];
-      rows.forEach(function (r) { r.dataset.state = "wait"; }); sum.textContent = "0 of " + rows.length + " checked"; time.textContent = "";
-      var t0 = performance.now(), STEP = 520;
-      rows.forEach(function (r, i) {
-        timers.push(setTimeout(function () { r.dataset.state = "run"; show(i); }, i * STEP));
-        timers.push(setTimeout(function () {
-          r.dataset.state = "pass"; sum.textContent = (i + 1) + " of " + rows.length + " checked";
-          if (i === rows.length - 1) {
-            sum.textContent = rows.length + " checked \u00b7 " + rows.length + " passed";
-            time.textContent = ((performance.now() - t0) / 1000).toFixed(1) + "s";
-            timers.push(setTimeout(function () { show(0); }, 700));
-          }
-        }, i * STEP + STEP - 80));
+    cards.forEach(function (c, k) {
+      on(c, "click", function () {
+        if (Date.now() - swiped < 400) return;
+        if (c.dataset.p !== "0") { go(k); return; }
+        lbImg.src = c.dataset.full; lbImg.alt = c.querySelector("img").alt; lbCap.textContent = c.dataset.t;
+        if (dlg.showModal) dlg.showModal(); else window.open(c.dataset.full, "_blank");
       });
-    }
-    rows.forEach(function (r, i) { on($(".rl-btn", r), "click", function () { show(i); }); });
-    on(again, "click", run);
-    on(shot, "click", function () {
-      lbImg.src = evImg.src; lbImg.alt = evImg.alt; lbCap.textContent = evName.textContent;
-      if (dlg.showModal) dlg.showModal(); else window.open(evImg.src, "_blank");
     });
+    on($("#cfPrev"), "click", function () { go(cur - 1); });
+    on($("#cfNext"), "click", function () { go(cur + 1); });
+    on(box, "keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } else if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
+    var sx = null, swiped = 0, stage = $("#cfStage");
+    on(stage, "pointerdown", function (e) { sx = e.clientX; });
+    on(stage, "pointerup", function (e) { if (sx === null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 45) { swiped = Date.now(); go(cur + (d < 0 ? 1 : -1)); } });
     closeOutside(dlg);
-    if (reduce || !("IntersectionObserver" in window)) return;
-    rows.forEach(function (r) { r.dataset.state = "wait"; }); sum.textContent = "Waiting to run";
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
-    io.observe(box);
+    go(0);
   })();
 
   /* ---------- open-mic photos: one small framed viewer with smooth cross-fades ---------- */
