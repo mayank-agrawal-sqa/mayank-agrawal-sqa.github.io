@@ -9,12 +9,12 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var on = function (el, ev, fn, o) { if (el) el.addEventListener(ev, fn, o); };
-  /* a Pause/Play button for anything that moves on its own */
-  var pauser = function (btn, what, set) {
-    on(btn, "click", function () {
-      var p = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", String(p)); btn.textContent = p ? "Play" : "Pause";
-      btn.setAttribute("aria-label", (p ? "Play " : "Pause ") + what); set(p);
+  /* close a dialog when the visitor clicks outside its box */
+  var closeOutside = function (d) {
+    on(d, "click", function (e) {
+      if (e.target !== d) return;
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
     });
   };
 
@@ -161,7 +161,7 @@
 
   /* ---------- reveal on scroll ---------- */
   (function () {
-    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .cred-main, .cred-hero, .ct, .award-band, .h2, .lede");
+    var els = $$(".bento .cell, .exp-list li, .entry, .proj, .sg, .step, .show-left, .devices, .cred-list, .award-band, .h2, .lede");
     els.forEach(function (e) { e.classList.add("reveal"); });
     if (!("IntersectionObserver" in window) || reduce) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (en) {
@@ -184,7 +184,6 @@
     var track = $("#track"); if (!track) return;
     var belt = $(".belt", track), clone = belt.cloneNode(true);
     clone.setAttribute("aria-hidden", "true"); track.appendChild(clone);
-    var tick = track.parentNode; pauser($("#tickPause"), "the tools strip", function (p) { tick.classList.toggle("paused", p); });
   })();
 
   /* ---------- statement: words light up as you scroll ---------- */
@@ -273,7 +272,7 @@
       if (!reduce) { [$("#capT"), $("#capD"), $("#capP")].forEach(function (el) { el.classList.remove("cap-anim"); void el.offsetWidth; el.classList.add("cap-anim"); }); }
       if (byUser) { userHold = true; clearTimeout(idleTimer); idleTimer = setTimeout(function () { userHold = false; }, 9000); }
     }
-    function loop() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (inView && !userHold && !paused) go(cur + 1); }, 3600); }
+    function loop() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (inView && !userHold) go(cur + 1); }, 3600); }
     var show = $("#show");
     new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.25 }).observe(show);
     on(show, "pointerenter", function () { userHold = true; });
@@ -282,21 +281,39 @@
     on($("#next"), "click", function () { go(cur + 1, true); });
     var sx = 0; on($(".phone"), "pointerdown", function (e) { sx = e.clientX; });
     on($(".phone"), "pointerup", function (e) { var d = e.clientX - sx; if (Math.abs(d) > 40) go(cur + (d < 0 ? 1 : -1), true); });
-    var paused = false; pauser($("#showPause"), "the slideshow", function (p) { paused = p; });
     go(0); loop();
   })();
 
-  /* ---------- certificates: click to enlarge ---------- */
+  /* ---------- certificates: pick one to bring it to the front ---------- */
   (function () {
     var sec = $("#credentials"); if (!sec) return;
-    var dlg = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap");
-    $$("[data-full]", sec).forEach(function (c) {
-      on(c, "click", function () {
-        img.src = c.dataset.full; img.alt = c.querySelector("img").alt; cap.textContent = c.dataset.title;
-        if (dlg.showModal) dlg.showModal(); else window.open(c.dataset.full, "_blank");
+    var deck = $("#deck"), cards = $$(".fc", deck), rows = $$(".cl", sec), badge = $("#ccBadge");
+    var dlg = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap"), order = cards.map(function (c, i) { return i; });
+    function mark(key) {
+      rows.forEach(function (r) { var on = r.dataset.card === String(key); r.classList.toggle("is-on", on); $(".cl-btn", r).setAttribute("aria-pressed", String(on)); });
+    }
+    function front(i) {
+      order = [i].concat(order.filter(function (x) { return x !== i; }));
+      cards.forEach(function (c) { c.dataset.slot = order.indexOf(+c.dataset.i); });
+      mark(i);
+    }
+    function enlarge(c) {
+      img.src = c.dataset.full; img.alt = c.querySelector("img").alt; cap.textContent = c.dataset.title;
+      if (dlg.showModal) dlg.showModal(); else window.open(c.dataset.full, "_blank");
+    }
+    cards.forEach(function (c) {
+      on(c, "click", function () { if (c.dataset.slot === "0") enlarge(c); else front(+c.dataset.i); });
+    });
+    rows.forEach(function (r) {
+      on($(".cl-btn", r), "click", function () {
+        if (r.dataset.card === "badge") { mark("badge"); badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop"); }
+        else front(+r.dataset.card);
       });
     });
-    on(dlg, "click", function (e) { if (e.target === dlg) dlg.close(); });
+    closeOutside(dlg);
+    if (!("IntersectionObserver" in window) || reduce) { deck.classList.add("open"); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { deck.classList.add("open"); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(deck);
   })();
 
   /* ---------- open-mic photos: one small framed viewer with smooth cross-fades ---------- */
@@ -313,7 +330,7 @@
       ["aajtak-set", "Aaj Tak Sahitya festival", "Mayank seated at a desk on the Aaj Tak Sahitya festival set"]
     ];
     var A = $("#micA"), B = $("#micB"), cap = $("#micCap"), box = $("#mic"); if (!A) return;
-    var mPaused = false, cur = 0, front = A, back = B, timer = 0, hold = false, seen = false, busy = false, queued = null, FADE = 700;
+    var cur = 0, front = A, back = B, timer = 0, hold = false, seen = false, busy = false, queued = null, FADE = 700;
     var cache = {};
     function load(i) {   // preload and decode so a photo is ready before it fades in
       var k = P[i][0];
@@ -343,7 +360,7 @@
     }
     function go(i) { if (busy) { queued = i; return; } swap(i); }
     function step(d) { go(cur + d); restart(); }
-    function restart() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (seen && !hold && !busy && !mPaused) go(cur + 1); }, 4200); }
+    function restart() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { if (seen && !hold && !busy) go(cur + 1); }, 4200); }
     A.src = "assets/stage/" + P[0][0] + ".webp"; A.alt = P[0][2]; cap.textContent = P[0][1]; load(0); load(1);
     new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.3 }).observe(box);
     on(box, "pointerenter", function () { hold = true; }); on(box, "pointerleave", function () { hold = false; });
@@ -356,7 +373,6 @@
       big.src = "assets/stage/" + p[0] + "-full.webp";
       if (dlg.showModal) dlg.showModal();
     });
-    pauser($("#micPause"), "the photos", function (p) { mPaused = p; });
     restart();
   })();
 
@@ -408,6 +424,7 @@
   /* ---------- page check: real tests that run on this page ---------- */
   (function () {
     var btn = $("#qaBtn"), dlg = $("#qaDlg"), list = $("#qaList"), sub = $("#qaSub");
+    closeOutside(dlg);
     function rgba(str) {
       var m = str.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\)/);
       if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] === undefined ? 1 : +m[4]];
@@ -463,10 +480,19 @@
           expected: "A visible Pause button, as WCAG 2.2.2 asks for anything that moves for more than 5 seconds.",
           actual: "They keep moving. The strip only stops while a mouse hovers over it. Visitors who set 'reduce motion' on their device are not affected.",
           fix: "Add a Pause button next to each moving element." });
+      var tiny = $$("button").filter(function (el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.width < 24 || r.height < 24); });
+      var dotsTiny = tiny.filter(function (el) { return el.closest(".dots"); }).length, dr = tiny.length ? tiny[0].getBoundingClientRect() : null;
+      add("Buttons are big enough to tap", tiny.length === 0,
+        tiny.length ? tiny.length + " buttons smaller than 24 by 24 px" + (dotsTiny ? " (" + dotsTiny + " of them are the slideshow dots, " + Math.round(dr.width) + " by " + Math.round(dr.height) + " px)" : "") : $$("button").length + " buttons checked",
+        { id: "BUG-002", sev: "Minor", area: "Accessibility", title: "Slideshow dots are too small to tap easily",
+          steps: ["Open the page on a phone.", "Scroll to the Switch section.", "Try to tap one of the small squares between Previous and Next."],
+          expected: "Each button is at least 24 by 24 px, as WCAG 2.5.8 asks, so it is easy to hit with a finger.",
+          actual: "Each square is about 9 by 9 px, so a tap can miss it or land on the square next to it. Previous and Next still work.",
+          fix: "Give each square an invisible tap area of at least 24 by 24 px, while keeping the small visible square." });
       var form = $("#report"), formUrl = form ? (form.getAttribute("action") || "") : "";
       add("Contact form sends without needing an email app", /^https?:/.test(formUrl),
         form ? "The form has no server address, so it opens the visitor's email app" : "No form found",
-        { id: "BUG-002", sev: "Minor", area: "Functional", title: "Contact form depends on an email app being set up",
+        { id: "BUG-003", sev: "Minor", area: "Functional", title: "Contact form depends on an email app being set up",
           steps: ["Open the Contact section and fill in the form.", "Press Send message on a device with no email app set up."],
           expected: "The message is delivered and the visitor sees a confirmation.",
           actual: "Nothing is sent. The page only shows a note with the email address to write to.",
