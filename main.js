@@ -491,7 +491,7 @@
           fix: "Give each square an invisible tap area of at least 24 by 24 px, while keeping the small visible square." });
       var form = $("#report"), formUrl = form ? (form.getAttribute("action") || "") : "";
       add("Contact form sends without needing an email app", /^https?:/.test(formUrl),
-        form ? "The form has no server address, so it opens the visitor's email app" : "No form found",
+        !form ? "No form found" : /^https?:/.test(formUrl) ? "Messages go straight to a form service, so no email app is needed" : "The form has no server address, so it opens the visitor's email app",
         { id: "BUG-003", sev: "Minor", area: "Functional", title: "Contact form depends on an email app being set up",
           steps: ["Open the Contact section and fill in the form.", "Press Send message on a device with no email app set up."],
           expected: "The message is delivered and the visitor sees a confirmation.",
@@ -510,7 +510,7 @@
       sub.innerHTML = '<b class="n-ok">' + ok + ' passed</b>' + (bad ? ' <b class="n-bad">' + bad + ' open issue' + (bad > 1 ? "s" : "") + '</b>' : "") + ' <span>of ' + res.length + ' checks</span>';
       res.sort(function (a, b) { return (a.pass ? 1 : 0) - (b.pass ? 1 : 0); });
       list.innerHTML = res.map(function (r) {
-        return '<li class="' + (r.pass ? "pass" : "fail") + '"><b>' + (r.pass ? "Pass" : "Fail") + "</b><div>" + r.name + "<span>" + r.detail + "</span>" + (r.bug ? bugHtml(r.bug) : "") + "</div></li>";
+        return '<li class="' + (r.pass ? "pass" : "fail") + '"><b>' + (r.pass ? "Pass" : "Fail") + "</b><div>" + r.name + "<span>" + r.detail + "</span>" + (r.bug && !r.pass ? bugHtml(r.bug) : "") + "</div></li>";
       }).join("");
       btn.textContent = "Live QA report " + ok + "/" + res.length; btn.classList.toggle("pass", bad === 0);
     }
