@@ -208,9 +208,9 @@ h1 em{font-style:italic;color:var(--acc-text);padding-right:.05em}
 .sg.types{grid-column:1/8;background:var(--brand);border-color:var(--brand)}
 .sg.types h3{color:var(--on-brand);opacity:.8}
 .sg.ai{grid-column:8/13}
-.sg.toolset{grid-column:1/7}
-.sg.method{grid-column:7/13}
-.sg.auto{grid-column:1/13}
+.sg.toolset{grid-column:1/5}
+.sg.method{grid-column:5/9}
+.sg.auto{grid-column:9/13}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);font-weight:550;font-size:.95rem;background:var(--bg);transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
 .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
