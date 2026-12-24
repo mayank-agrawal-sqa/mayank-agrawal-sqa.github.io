@@ -313,6 +313,27 @@
     var sx = null, swiped = 0, stage = $("#cfStage");
     on(stage, "pointerdown", function (e) { sx = e.clientX; });
     on(stage, "pointerup", function (e) { if (sx === null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 45) { swiped = Date.now(); go(cur + (d < 0 ? 1 : -1)); } });
+    // Hover: resting on a side certificate brings it to the front.
+    var hoverTimer = 0, hoverCard = null, coolUntil = 0;
+    if (!coarse) {
+      cards.forEach(function (c, k) {
+        on(c, "pointermove", function () {
+          if (c.dataset.p === "0" || Date.now() < coolUntil || hoverCard === c) return;
+          clearTimeout(hoverTimer); hoverCard = c;
+          hoverTimer = setTimeout(function () { coolUntil = Date.now() + 700; hoverCard = null; go(k); }, 320);
+        });
+        on(c, "pointerleave", function () { if (hoverCard === c) { clearTimeout(hoverTimer); hoverCard = null; } });
+      });
+    }
+    // Trackpad: a sideways two-finger swipe steps through; up and down still scrolls the page.
+    var wheelAcc = 0, wheelLock = 0;
+    on(stage, "wheel", function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (Date.now() < wheelLock) return;
+      wheelAcc += e.deltaX;
+      if (Math.abs(wheelAcc) > 40) { go(cur + (wheelAcc > 0 ? 1 : -1)); wheelAcc = 0; wheelLock = Date.now() + 550; coolUntil = Date.now() + 700; }
+    }, { passive: false });
     closeOutside(dlg);
     go(0);
   })();
